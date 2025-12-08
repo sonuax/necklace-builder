@@ -2,6 +2,8 @@ package app;
 
 import command.Command;
 import command.ConsoleReader;
+import org.apache.logging.log4j.LogManager; // Імпорт
+import org.apache.logging.log4j.Logger;     // Імпорт
 
 import java.util.HashMap;
 import java.util.Map;
@@ -9,6 +11,7 @@ import java.util.Scanner;
 import java.util.InputMismatchException;
 
 public class MenuInvoker {
+    private static final Logger logger = LogManager.getLogger(MenuInvoker.class);
     private final Map<Integer, Command> menuCommands = new HashMap<>();
 
     public void addCommand(int key, Command command) {
@@ -17,6 +20,7 @@ public class MenuInvoker {
 
     public void runMenu() {
         Scanner scanner = ConsoleReader.getScanner();
+        logger.info("Програма запущена. Меню відображено."); // Лог старту
         while (true) {
             displayMenu();
             System.out.print("Оберіть дію: ");
@@ -24,12 +28,16 @@ public class MenuInvoker {
                 int choice = scanner.nextInt();
                 scanner.nextLine();
                 if (menuCommands.containsKey(choice)) {
+                    logger.info("Користувач обрав пункт меню: " + choice); // Логування дії
                     menuCommands.get(choice).execute();
                 } else {
                     System.out.println("❌ Невірний вибір. Спробуйте ще раз.");
+                    logger.warn("Користувач ввів невірний пункт меню: " + choice); // Логування попередження
                 }
             } catch (InputMismatchException e) {
                 System.out.println("❌ Введення має бути числом.");
+                // Логування помилки (але це не критично, тому WARN або ERROR)
+                logger.error("Помилка введення: очікувалося число.", e);
                 scanner.nextLine();
             }
         }

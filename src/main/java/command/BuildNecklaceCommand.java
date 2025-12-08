@@ -5,12 +5,16 @@ import app.NecklaceWrapper;
 import model.Stone;
 import model.NecklaceBase;
 import app.Application;
+// Додані імпорти для логування
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.util.*;
 
-import app.NecklaceWrapper;
-
 public class BuildNecklaceCommand implements Command {
+    // 1. Ініціалізація логера
+    private static final Logger logger = LogManager.getLogger(BuildNecklaceCommand.class);
+
     private final NecklaceWrapper currentNecklaceWrapper;
     private final ArrayList<Stone> stoneDatabase;
     private final List<Necklace> allNecklaces;
@@ -25,9 +29,9 @@ public class BuildNecklaceCommand implements Command {
     public void execute() {
         if (stoneDatabase.isEmpty()) {
             System.out.println("⚠️ База каменів пуста. Створення намиста неможливе.");
+            logger.warn("Спроба створити намисто при пустій базі каменів.");
             return;
         }
-
 
         Scanner scanner = ConsoleReader.getScanner();
         System.out.println("\n--- 💎 ФОРМУВАННЯ НАМИСТА ---");
@@ -36,6 +40,7 @@ public class BuildNecklaceCommand implements Command {
         NecklaceBase selectedBase = selectNecklaceBase(scanner);
         if (selectedBase == null) {
             System.out.println("❌ Вибір основи скасовано.");
+            logger.info("Користувач скасував вибір основи.");
             return;
         }
 
@@ -43,41 +48,35 @@ public class BuildNecklaceCommand implements Command {
         // Виводимо базову інформацію для вибору
         stoneDatabase.forEach(Stone::printListInfo);
 
+        System.out.print("Введіть ID каменів, які хочете додати (через пробіл або кому): ");
+        String line = scanner.nextLine();
+        String[] idsStr = line.split("[\\s,]+");
 
-        System.out.print("\nВведіть ID каменів, які хочете додати (через пробіл або кому): ");
-        String input = scanner.nextLine().trim();
+        // ВИПРАВЛЕНО ТУТ: Використовуємо ArrayList замість List
+        ArrayList<Stone> selectedStones = new ArrayList<>();
 
-        ArrayList<Stone> newNecklaceStones = new ArrayList<>();
-        // Розділяємо введення за пробілом або комою
-        StringTokenizer tokenizer = new StringTokenizer(input, ", ");
-        int stonesAdded = 0;
-
-        while (tokenizer.hasMoreTokens()) {
+        for (String sId : idsStr) {
+            if (sId.isEmpty()) continue;
             try {
-                int id = Integer.parseInt(tokenizer.nextToken().trim());
+                int id = Integer.parseInt(sId);
+                Optional<Stone> stoneOpt = stoneDatabase.stream().filter(s -> s.getId() == id).findFirst();
 
-                // Знаходимо камінь у базі
-                Stone stone = stoneDatabase.stream()
-                        .filter(s -> s.getId() == id)
-                        .findFirst()
-                        .orElse(null);
-
-                if (stone != null) {
-                    newNecklaceStones.add(stone);
-                    stonesAdded++;
+                if (stoneOpt.isPresent()) {
+                    // Додаємо знайдений камінь у список для нового намиста
+                    selectedStones.add(stoneOpt.get());
                 } else {
-                    System.out.println("  > Камінь з ID " + id + " не знайдено в базі. Пропущено.");
+                    System.out.println("⚠️ Камінь з ID " + id + " пропущено (не знайдено).");
                 }
             } catch (NumberFormatException e) {
-                System.out.println("  > Помилка: Невірний формат ID у введеному рядку. Пропущено.");
+                System.out.println("⚠️ '" + sId + "' не є коректним ID.");
             }
         }
 
+        if (!selectedStones.isEmpty()) {
+            int stonesAdded = selectedStones.size();
 
-        if (stonesAdded > 0) {
-
-            // Створюємо НОВИЙ об'єкт Necklace з унікальним ID
-            Necklace newNecklace = new Necklace(newNecklaceStones, selectedBase);
+            // Створюємо НОВИЙ об'єкт Necklace (тепер типи співпадають)
+            Necklace newNecklace = new Necklace(selectedStones, selectedBase);
 
             // 1. Додаємо нове намисто до історії
             allNecklaces.add(newNecklace);
@@ -85,14 +84,19 @@ public class BuildNecklaceCommand implements Command {
             // 2. Робимо його поточним для подальшої роботи
             currentNecklaceWrapper.setCurrentNecklace(newNecklace);
 
-            System.out.println("✅ Нове намисто ID " + newNecklace.getId() +
-                    " сформовано з основою '" + selectedBase.getName() +
+            System.out.println("✅ Нове намисто ID " + newNecklace.getId() + " сформовано з основою '" + selectedBase.getName() +
                     "'. Додано " + stonesAdded + " каменів.");
+
+            // ЛОГ УСПІХУ
+            logger.info("Створено нове намисто (ID: " + newNecklace.getId() + "). " +
+                    "Основа: " + selectedBase.getName() + ". " +
+                    "Кількість каменів: " + stonesAdded);
 
             // Виводимо інформацію про НОВЕ намисто
             newNecklace.printNecklaceInfo();
         } else {
             System.out.println("❌ Жодного каменю не додано. Намисто не створено.");
+            logger.info("Користувач не вибрав жодного каменя. Намисто не створено.");
         }
     }
 

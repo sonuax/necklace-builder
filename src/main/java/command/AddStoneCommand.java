@@ -1,12 +1,17 @@
 package command;
+
 import model.PreciousStone;
 import model.SemiPreciousStone;
 import model.Stone;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class AddStoneCommand implements Command {
+    private static final Logger logger = LogManager.getLogger(AddStoneCommand.class);
     private final ArrayList<Stone> stoneDatabase;
 
     public AddStoneCommand(ArrayList<Stone> stoneDatabase) {
@@ -35,29 +40,29 @@ public class AddStoneCommand implements Command {
 
             Stone newStone = null;
             if (type == 1) {
-                // Введення специфічних параметрів для PreciousStone
                 System.out.print("Чистота (IF/VVS/VS/SI...): "); String clarity = scanner.nextLine();
                 System.out.print("Сертифікат ID: "); String cert = scanner.nextLine();
                 System.out.print("Огранка: "); String cut = scanner.nextLine();
                 newStone = new PreciousStone(name, color, weight, pricePerCarat, transparency, clarity, cert, cut);
 
             } else if (type == 2) {
-                // Введення специфічних параметрів для SemiPreciousStone
                 System.out.print("Декоративність (1-10): "); int grade = scanner.nextInt();
                 newStone = new SemiPreciousStone(name, color, weight, pricePerCarat, transparency, grade);
-
             }
 
             if (newStone != null) {
                 stoneDatabase.add(newStone);
                 System.out.println("✅ Камінь " + name + " (ID: " + newStone.getId() + ") додано до бази.");
+                logger.info("Створено новий камінь: " + name + " (ID: " + newStone.getId() + ")");
             } else {
                 System.out.println("❌ Невірний тип каменю.");
+                logger.warn("Спроба створити камінь з невірним типом: " + type);
             }
 
         } catch (InputMismatchException e) {
             System.out.println("❌ Невірний формат введення. Спробуйте ще раз.");
-            scanner.nextLine(); // Очищення неправильного вводу
+            logger.error("Помилка вводу при створенні каменя.", e);
+            scanner.nextLine();
         }
     }
 }

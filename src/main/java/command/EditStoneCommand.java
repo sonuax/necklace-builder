@@ -3,6 +3,9 @@ package command;
 import model.Stone;
 import model.PreciousStone;
 import model.SemiPreciousStone;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Optional;
@@ -10,6 +13,7 @@ import java.util.Scanner;
 import java.util.NoSuchElementException;
 
 public class EditStoneCommand implements Command {
+    private static final Logger logger = LogManager.getLogger(EditStoneCommand.class);
     private final ArrayList<Stone> stoneDatabase;
 
     public EditStoneCommand(ArrayList<Stone> stoneDatabase) {
@@ -20,6 +24,7 @@ public class EditStoneCommand implements Command {
     public void execute() {
         if (stoneDatabase.isEmpty()) {
             System.out.println("⚠️ База каменів пуста. Редагування неможливе.");
+            logger.warn("Спроба редагування при пустій базі.");
             return;
         }
 
@@ -37,7 +42,7 @@ public class EditStoneCommand implements Command {
                 return;
             }
             int idToEdit = scanner.nextInt();
-            safeNextLine(scanner); // Безпечне очищення буфера
+            safeNextLine(scanner);
 
             Optional<Stone> stoneOpt = stoneDatabase.stream()
                     .filter(s -> s.getId() == idToEdit)
@@ -62,27 +67,27 @@ public class EditStoneCommand implements Command {
                 if (success) {
                     System.out.println("✅ Камінь успішно оновлено.");
                     stone.printInfo();
+                    logger.info("Камінь ID " + idToEdit + " (" + stone.getName() + ") було відредаговано.");
                 } else {
-                    System.out.println("⚠️ Зміни скасовано або параметр не підходить для цього типу каменю.");
+                    System.out.println("⚠️ Зміни скасовано або параметр не підходить.");
+                    logger.warn("Редагування каменя ID " + idToEdit + " скасовано або невдале.");
                 }
             } else {
                 System.out.println("❌ Камінь з ID " + idToEdit + " не знайдено.");
+                logger.warn("Спроба редагування неіснуючого ID: " + idToEdit);
             }
 
         } catch (InputMismatchException e) {
             System.out.println("❌ Невірний формат введення.");
+            logger.error("Помилка формату при редагуванні.", e);
             safeNextLine(scanner);
         } catch (NoSuchElementException e) {
-            // Це ловить помилку, коли ввід раптово закінчився (в тестах)
             System.out.println("⚠️ Помилка читання вводу (EOF).");
         }
     }
 
-    // Допоміжний метод для безпечного переходу на новий рядок
     private void safeNextLine(Scanner scanner) {
-        if (scanner.hasNextLine()) {
-            scanner.nextLine();
-        }
+        if (scanner.hasNextLine()) scanner.nextLine();
     }
 
     private void printEditMenu() {
