@@ -1,0 +1,1051 @@
+/* ===== Necklace Builder — JavaFX Stylesheet v2.0 ===== */
+
+
+/* ---------- ROOT ---------- */
+
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+
+    /* Основні кольори */
+    -gold-bright: #e2c275;      /* золото */
+    -gold-light: #f7f3e8;       /* для фону вибраних елементів */
+    -brown-dark: #3e2723;       /* для головних акцентів */
+    -brown-medium: #5d4037;     /* коричневий для тексту */
+    -text-dark: #2c2c2c;        /* для читабельності */
+
+    /* Кольорові токени (JavaFX looked-up colors) */
+    -gold: #B8860B;
+    -gold-lt: #F5E6A3;
+    -gold-md: #D4A520;
+    -gold-dk: #7A5C00;
+    -silver: #8E9BAB;
+    -silver-lt: #E8EDF2;
+    -cream: #FAF7F0;
+    -cream-dk: #EDE8DC;
+    -ink: #1A1410;
+    -muted: #6B5B4E;
+    -success: #27AE60;
+    -success-lt: #EAFAF1;
+    -danger: #C0392B;
+    -danger-lt: #FEF0F0;
+
+    -fx-background-color: -cream;
+}
+
+/* ---------- SPLIT PANE ---------- */
+.split-pane {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.split-pane>.split-pane-divider {
+    -fx-background-color: derive(-gold, 55%);
+    -fx-padding: 0 1 0 1;
+}
+
+/* ---------- SCROLL PANE ---------- */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.scroll-pane>.viewport {
+    -fx-background-color: transparent;
+}
+
+/* ---------- SCROLLBAR — gold-тема ---------- */
+.scroll-bar {
+    -fx-background-color: transparent;
+    -fx-padding: 1;
+}
+
+.scroll-bar>.track {
+    -fx-background-color: rgba(0, 0, 0, 0.05);
+    -fx-background-radius: 4px;
+    -fx-border-color: transparent;
+}
+
+.scroll-bar>.thumb {
+    -fx-background-color: #d4af37;
+    -fx-background-radius: 4px;
+}
+
+.scroll-bar>.thumb:hover {
+    -fx-background-color: derive(-gold, 20%);
+}
+
+.scroll-bar>.thumb:pressed {
+    -fx-background-color: -gold;
+}
+
+/* Приховуємо кнопки зі стрілками — мінімалістичний вигляд */
+.scroll-bar>.increment-button,
+.scroll-bar>.decrement-button {
+    -fx-background-color: transparent;
+    -fx-min-width: 0;
+    -fx-min-height: 0;
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+    -fx-padding: 0;
+}
+
+.scroll-pane .corner {
+    -fx-background-color: transparent;
+}
+
+/* ---------- LEFT PANEL ---------- */
+.left-panel {
+    -fx-background-color: -cream;
+    -fx-padding: 24;
+    -fx-spacing: 18;
+}
+
+/* ---------- RIGHT PANEL ---------- */
+.right-panel {
+    -fx-background-color: white;
+    -fx-padding: 24;
+    -fx-spacing: 18;
+}
+
+/* ---------- HEADER ---------- */
+.header-title {
+    -fx-font-family: "Cormorant", "Georgia", "Times New Roman", serif;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -brown-dark;
+    -fx-alignment: center;
+}
+
+.header-subtitle {
+    -fx-font-size: 11px;
+    -fx-text-fill: -muted;
+    -fx-alignment: center;
+}
+
+.header-box {
+    -fx-alignment: center;
+    -fx-padding: 0 0 18 0;
+    -fx-border-color: transparent transparent derive(-gold, 60%) transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+/* ---------- STAT CARDS ---------- */
+.stat-card {
+    -fx-background-color: white;
+    -fx-border-color: derive(-gold, 45%);
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 12 16;
+    -fx-alignment: center;
+    -fx-pref-width: 140;
+    -fx-effect: dropshadow(gaussian, derive(-gold, 60%), 8, 0, 0, 2);
+}
+
+.stat-card:hover {
+    -fx-border-color: -gold;
+    -fx-effect: dropshadow(gaussian, derive(-gold, 30%), 10, 0, 0, 3);
+}
+
+.stat-value {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -gold-dk;
+}
+
+.stat-label {
+    -fx-font-size: 9px;
+    -fx-text-fill: -muted;
+    -fx-font-weight: bold;
+}
+
+/* ---------- SECTION TITLES ---------- */
+.section-title {
+    -fx-font-family: 'Cormorant';
+    -fx-font-weight: bold;
+    -fx-font-size: 22px;
+    -fx-text-fill: -brown-dark;
+    -fx-padding: 4 0 2 0;
+}
+
+/* ---------- NECKLACE STAGE (preview area) ---------- */
+.necklace-stage {
+    -fx-background-color: linear-gradient(from 0% 0% to 0% 100%, white, derive(-cream, -4%));
+    -fx-border-color: derive(-gold, 50%);
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 20;
+    -fx-alignment: center;
+    -fx-effect: dropshadow(gaussian, derive(-gold, 62%), 12, 0, 0, 3);
+}
+
+/* ---------- BASE SELECTOR BUTTONS ---------- */
+.base-btn {
+    -fx-background-color: transparent;
+    -fx-border-color: derive(-gold, 40%);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 14;
+    -fx-font-size: 12px;
+    -fx-text-fill: -muted;
+    -fx-cursor: hand;
+    -fx-alignment: center;
+}
+
+.base-btn:hover {
+    -fx-border-color: -gold;
+    -fx-text-fill: -gold-dk;
+    -fx-background-color: derive(-gold-lt, 25%);
+}
+
+.base-btn:pressed {
+    -fx-background-color: -gold-lt;
+    -fx-border-color: -gold-dk;
+}
+
+.base-btn-active {
+    -fx-background-color: -gold-lt;
+    -fx-border-color: -gold;
+    -fx-text-fill: -gold-dk;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, derive(-gold, 45%), 4, 0, 0, 1);
+}
+
+/* ---------- PRIMARY ACTION BUTTON (gold gradient) ---------- */
+.gold-btn {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, -gold-dk, -gold);
+    -fx-text-fill: white;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 10 22;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, derive(-gold, 20%), 6, 0, 0, 3);
+}
+
+.gold-btn:hover {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, -gold, -gold-md);
+    -fx-effect: dropshadow(gaussian, derive(-gold, 10%), 8, 0, 0, 4);
+}
+
+.gold-btn:pressed {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, derive(-gold-dk, -10%), derive(-gold, -10%));
+    -fx-effect: dropshadow(gaussian, derive(-gold, 35%), 3, 0, 0, 1);
+}
+
+.gold-btn:disabled {
+    -fx-opacity: 0.4;
+}
+
+/* ---------- REMOVE / CLEAR BUTTON ---------- */
+.remove-btn {
+    -fx-background-color: transparent;
+    -fx-border-color: derive(-danger, 25%);
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-text-fill: -danger;
+    -fx-padding: 8 20;
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+}
+
+.remove-btn:hover {
+    -fx-background-color: -danger-lt;
+    -fx-border-color: -danger;
+}
+
+.remove-btn:pressed {
+    -fx-background-color: derive(-danger-lt, -5%);
+    -fx-border-color: derive(-danger, -15%);
+}
+
+.remove-btn:disabled {
+    -fx-opacity: 0.3;
+}
+
+/* ---------- STONE CARD ---------- */
+.stone-card {
+    -fx-background-color: white;
+    -fx-border-color: derive(#000000, 85%);
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 10 12;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, derive(#000000, 88%), 4, 0, 0, 1);
+}
+
+.stone-card:hover {
+    -fx-border-color: -gold;
+    -fx-translate-y: -1;
+    -fx-effect: dropshadow(gaussian, derive(-gold, 38%), 8, 0, 0, 3);
+}
+
+.stone-card:pressed {
+    -fx-translate-y: 0;
+    -fx-effect: dropshadow(gaussian, derive(-gold, 45%), 4, 0, 0, 1);
+}
+
+.stone-card-selected {
+    -fx-border-color: -gold;
+    -fx-background-color: -gold-lt;
+    -fx-effect: dropshadow(gaussian, derive(-gold, 32%), 6, 0, 0, 2);
+}
+
+.stone-card-in-necklace {
+    -fx-border-color: -success;
+    -fx-background-color: -success-lt;
+}
+
+.stone-name {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -ink;
+}
+
+.stone-meta {
+    -fx-font-size: 10px;
+    -fx-text-fill: -muted;
+}
+
+.stone-badge {
+    -fx-font-size: 9px;
+    -fx-text-fill: white;
+    -fx-background-color: -gold;
+    -fx-background-radius: 4;
+    -fx-padding: 2 6;
+    -fx-font-weight: bold;
+}
+
+.stone-badge-semi {
+    -fx-background-color: -silver;
+}
+
+/* ---------- CURRENT STONE ITEM ---------- */
+.db-item {
+    -fx-background-color: -cream;
+    -fx-background-radius: 8;
+    -fx-padding: 8 10;
+    -fx-border-color: transparent;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+}
+
+.db-item:hover {
+    -fx-border-color: derive(-gold, 45%);
+    -fx-background-color: derive(-cream, -3%);
+}
+
+.item-name {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -ink;
+}
+
+.item-meta {
+    -fx-font-size: 11px;
+    -fx-text-fill: -muted;
+}
+
+.item-remove-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: -danger;
+    -fx-font-size: 16px;
+    -fx-padding: 0 4;
+    -fx-cursor: hand;
+}
+
+.item-remove-btn:hover {
+    -fx-text-fill: derive(-danger, -20%);
+}
+
+/* ---------- TAB PANE ---------- */
+.tab-pane {
+    -fx-background-color: transparent;
+}
+
+.tab-pane>.tab-header-area {
+    -fx-padding: 0;
+}
+
+.tab-pane>.tab-header-area>.tab-header-background {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent derive(#000, 85%) transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.tab-pane>.tab-header-area>.headers-region>.tab {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-padding: 8 18;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 2 0;
+    -fx-cursor: hand;
+}
+
+.tab-pane>.tab-header-area>.headers-region>.tab>.tab-container>.tab-label {
+    -fx-font-family: 'Cormorant';
+    -fx-font-size: 15px;
+    -fx-text-fill: #777777;
+}
+
+.tab-pane>.tab-header-area>.headers-region>.tab:hover>.tab-container>.tab-label {
+    -fx-text-fill: -brown-dark;
+}
+
+.tab-pane>.tab-header-area>.headers-region>.tab:selected {
+    -fx-border-color: transparent transparent -gold-bright transparent;
+    -fx-border-width: 0 0 2 0;
+}
+
+.tab-pane>.tab-header-area>.headers-region>.tab:selected>.tab-container>.tab-label {
+    -fx-text-fill: -brown-dark;
+    -fx-font-weight: bold;
+}
+
+/* приховати кнопку закриття вкладки (×) якщо вона є */
+.tab-pane>.tab-header-area>.headers-region>.tab>.tab-container>.tab-close-button {
+    -fx-background-color: transparent;
+    -fx-min-width: 0;
+    -fx-min-height: 0;
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+    -fx-padding: 0;
+}
+
+.tab-pane>.tab-content-area {
+    -fx-background-color: transparent;
+    -fx-padding: 16 0 0 0;
+}
+
+/* ---------- SORT BUTTONS ---------- */
+.sort-btn {
+    -fx-background-color: transparent;
+    -fx-border-color: derive(-gold, 40%);
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 5 12;
+    -fx-font-size: 11px;
+    -fx-text-fill: -muted;
+    -fx-cursor: hand;
+}
+
+.sort-btn:hover {
+    -fx-border-color: -gold;
+    -fx-text-fill: -gold-dk;
+    -fx-background-color: derive(-gold-lt, 25%);
+}
+
+.sort-btn:pressed {
+    -fx-background-color: -gold-lt;
+}
+
+.sort-btn-active,
+.sort-btn.active-sort {
+    -fx-background-color: #fbe695;
+    -fx-border-color: #d4af37;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a1a1a;
+}
+
+/* ---------- TEXT FIELD / SEARCH ---------- */
+.text-field,
+.search-field {
+    -fx-background-color: white;
+    -fx-border-color: derive(#000, 82%);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 10;
+    -fx-font-size: 12px;
+    -fx-text-fill: -ink;
+    -fx-prompt-text-fill: derive(-muted, 35%);
+    -fx-highlight-fill: -gold-lt;
+}
+
+.text-field:hover,
+.search-field:hover {
+    -fx-border-color: derive(-gold, 30%);
+}
+
+.text-field:focused,
+.search-field:focused {
+    -fx-border-color: -gold;
+    -fx-effect: dropshadow(gaussian, derive(-gold, 52%), 6, 0, 0, 0);
+}
+
+/* ---------- COMBO BOX ---------- */
+.combo-box {
+    -fx-background-color: white;
+    -fx-border-color: derive(#000, 82%);
+    -fx-border-width: 1;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-padding: 4 8;
+    -fx-font-size: 12px;
+    -fx-min-height: 38;
+    -fx-pref-height: 38;
+    -fx-max-height: 38;
+}
+
+.combo-box:hover {
+    -fx-border-color: derive(-gold, 30%);
+}
+
+.combo-box:focused {
+    -fx-border-color: -gold;
+    -fx-effect: dropshadow(gaussian, derive(-gold, 52%), 4, 0, 0, 0);
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: -ink;
+    -fx-font-size: 12px;
+}
+
+/* Випадаючий список ComboBox */
+.combo-box-popup>.list-view {
+    -fx-border-color: derive(-gold, 38%);
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-background-color: white;
+    -fx-effect: dropshadow(gaussian, derive(#000000, 70%), 10, 0, 0, 3);
+}
+
+.combo-box-popup>.list-view>.virtual-flow>.clipped-container>.sheet>.list-cell {
+    -fx-text-fill: -ink;
+    -fx-font-size: 12px;
+    -fx-padding: 7 10;
+    -fx-background-color: white;
+}
+
+.combo-box-popup>.list-view>.virtual-flow>.clipped-container>.sheet>.list-cell:empty {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+.combo-box-popup>.list-view>.virtual-flow>.clipped-container>.sheet>.list-cell:filled:hover {
+    -fx-background-color: -gold-lt;
+    -fx-text-fill: -gold-dk;
+}
+
+.combo-box-popup>.list-view>.virtual-flow>.clipped-container>.sheet>.list-cell:filled:selected {
+    -fx-background-color: derive(-gold-lt, -8%);
+    -fx-text-fill: -gold-dk;
+    -fx-font-weight: bold;
+}
+
+/* ---------- FORM AREA ---------- */
+.form-area {
+    -fx-background-color: -cream;
+    -fx-border-color: derive(-gold, 52%);
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, derive(-gold, 62%), 8, 0, 0, 2);
+}
+
+.form-area .label {
+    -fx-text-fill: -ink;
+}
+
+.form-submit-btn {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, -gold-dk, -gold);
+    -fx-text-fill: white;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 9 16;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, derive(-gold, 28%), 5, 0, 0, 2);
+}
+
+.form-submit-btn:hover {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, -gold, -gold-md);
+    -fx-effect: dropshadow(gaussian, derive(-gold, 18%), 7, 0, 0, 3);
+}
+
+.form-submit-btn:pressed {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, derive(-gold-dk, -10%), derive(-gold, -10%));
+    -fx-effect: dropshadow(gaussian, derive(-gold, 40%), 3, 0, 0, 1);
+}
+
+/* ---------- WIZARD STEPS ---------- */
+.wizard-step {
+    -fx-padding: 0 0 12 0;
+    -fx-border-color: transparent transparent derive(-gold, 65%) transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.wizard-step-title {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -gold-dk;
+    -fx-padding: 0 0 6 0;
+}
+
+/* ---------- TYPE SELECTOR BUTTONS ---------- */
+.type-btn {
+    -fx-background-color: transparent;
+    -fx-border-color: derive(-gold, 40%);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 10 16;
+    -fx-font-size: 13px;
+    -fx-text-fill: -muted;
+    -fx-cursor: hand;
+    -fx-alignment: center;
+}
+
+.type-btn:hover {
+    -fx-border-color: -gold;
+    -fx-text-fill: -gold-dk;
+    -fx-background-color: derive(-gold-lt, 25%);
+}
+
+.type-btn:pressed {
+    -fx-background-color: -gold-lt;
+    -fx-border-color: -gold-dk;
+}
+
+.type-btn-active {
+    -fx-background-color: -gold-lt;
+    -fx-border-color: -gold;
+    -fx-text-fill: -gold-dk;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, derive(-gold, 42%), 4, 0, 0, 1);
+}
+
+/* ---------- DECORATIVE SLIDER ---------- */
+.decorative-slider .track {
+    -fx-background-color: derive(-gold, 52%);
+    -fx-background-radius: 4;
+    -fx-pref-height: 6;
+}
+
+.decorative-slider .thumb {
+    -fx-background-color: -gold;
+    -fx-background-radius: 50%;
+    -fx-padding: 7;
+    -fx-effect: dropshadow(gaussian, derive(-gold, 22%), 5, 0, 0, 2);
+}
+
+.decorative-slider .thumb:hover {
+    -fx-background-color: -gold-dk;
+    -fx-effect: dropshadow(gaussian, derive(-gold, 10%), 7, 0, 0, 3);
+}
+
+.decorative-slider .axis {
+    -fx-tick-label-fill: -muted;
+    -fx-font-size: 9px;
+}
+
+.decorative-value {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -gold-dk;
+}
+
+.decorative-desc {
+    -fx-font-size: 11px;
+    -fx-font-style: italic;
+    -fx-text-fill: -muted;
+    -fx-padding: 2 0 0 0;
+}
+
+/* ---------- TOGGLE LINK ---------- */
+.toggle-link {
+    -fx-text-fill: -gold;
+    -fx-font-size: 11px;
+    -fx-cursor: hand;
+    -fx-underline: true;
+}
+
+.toggle-link:hover {
+    -fx-text-fill: -gold-dk;
+}
+
+/* ---------- FIND ROW ---------- */
+.find-field {
+    -fx-background-color: white;
+    -fx-border-color: derive(#000, 85%);
+    -fx-border-width: 1;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-padding: 6 8;
+    -fx-font-size: 12px;
+    -fx-pref-width: 100;
+    -fx-prompt-text-fill: derive(-muted, 35%);
+}
+
+.find-field:hover {
+    -fx-border-color: derive(-gold, 30%);
+}
+
+.find-field:focused {
+    -fx-border-color: -gold;
+    -fx-effect: dropshadow(gaussian, derive(-gold, 52%), 4, 0, 0, 0);
+}
+
+.find-btn {
+    -fx-background-color: linear-gradient(from 0% 0% to 0% 100%, -gold-md, -gold);
+    -fx-text-fill: white;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-padding: 6 14;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, derive(-gold, 28%), 4, 0, 0, 2);
+}
+
+.find-btn:hover {
+    -fx-background-color: linear-gradient(from 0% 0% to 0% 100%, -gold, derive(-gold, -10%));
+    -fx-effect: dropshadow(gaussian, derive(-gold, 18%), 5, 0, 0, 2);
+}
+
+.find-btn:pressed {
+    -fx-background-color: derive(-gold, -10%);
+    -fx-effect: dropshadow(gaussian, derive(-gold, 40%), 2, 0, 0, 1);
+}
+
+/* ---------- RESULT STONE ---------- */
+.result-stone {
+    -fx-background-color: -gold-lt;
+    -fx-border-color: derive(-gold, 28%);
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 7 12;
+}
+
+.result-stone .label {
+    -fx-text-fill: -ink;
+}
+
+/* ---------- HISTORY ITEM ---------- */
+.history-item {
+    -fx-background-color: white;
+    -fx-border-color: derive(#000, 87%);
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 12 14;
+    -fx-effect: dropshadow(gaussian, derive(#000000, 88%), 4, 0, 0, 1);
+    -fx-cursor: hand;
+}
+
+.history-item:hover {
+    -fx-border-color: derive(-gold, 38%);
+    -fx-effect: dropshadow(gaussian, derive(-gold, 48%), 7, 0, 0, 2);
+}
+
+.history-id {
+    -fx-font-size: 10px;
+    -fx-text-fill: -muted;
+}
+
+.history-name {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -ink;
+}
+
+.history-meta {
+    -fx-font-size: 11px;
+    -fx-text-fill: -muted;
+}
+
+/* ---------- EMPTY HINT ---------- */
+.empty-hint {
+    -fx-text-fill: -muted;
+    -fx-font-size: 12px;
+    -fx-font-style: italic;
+    -fx-alignment: center;
+    -fx-padding: 30 0;
+}
+
+/* ---------- RIGHT PANEL TITLE ---------- */
+.right-title {
+    -fx-font-family: "Cormorant", "Georgia", "Times New Roman", serif;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -brown-dark;
+    -fx-padding: 0 0 14 0;
+}
+
+/* ---------- SEPARATOR ---------- */
+.separator .line {
+    -fx-border-color: derive(-gold, 58%);
+    -fx-border-width: 0.5;
+}
+
+/* ---------- TOOLTIP ---------- */
+.tooltip {
+    -fx-background-color: -ink;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+    -fx-padding: 6 10;
+    -fx-font-size: 11px;
+    -fx-effect: dropshadow(gaussian, derive(#000000, 55%), 8, 0, 0, 2);
+}
+
+/* ---------- CURRENCY TOGGLE ---------- */
+.currency-toggle {
+    -fx-background-color: transparent;
+    -fx-border-color: derive(-gold, 40%);
+    -fx-border-width: 1;
+    -fx-text-fill: -muted;
+    -fx-padding: 6 14;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.currency-toggle.left {
+    -fx-border-radius: 20 0 0 20;
+    -fx-background-radius: 20 0 0 20;
+}
+
+.currency-toggle.right {
+    -fx-border-radius: 0 20 20 0;
+    -fx-background-radius: 0 20 20 0;
+}
+
+.currency-toggle:hover {
+    -fx-background-color: derive(-gold-lt, 25%);
+    -fx-text-fill: -gold-dk;
+}
+
+.currency-toggle:selected {
+    -fx-background-color: -gold-lt;
+    -fx-border-color: -gold;
+    -fx-text-fill: -gold-dk;
+    -fx-effect: dropshadow(gaussian, derive(-gold, 45%), 4, 0, 0, 1);
+}
+
+/* ---------- HUE SLIDER (ВЕСЕЛКА) ---------- */
+.hue-slider .track {
+    /* Робимо лінійку кольоровою за допомогою лінійного градієнта */
+    -fx-background-color: linear-gradient(to right,
+            #ff0000 0%, #ffff00 17%, #00ff00 33%,
+            #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%);
+    -fx-background-radius: 4;
+    -fx-pref-height: 8;
+}
+
+/* Стиль повзунка-кружечка */
+.hue-slider .thumb {
+    -fx-background-color: white;
+    -fx-border-color: -gold-dk;
+    -fx-border-width: 2;
+    -fx-background-radius: 99;
+    -fx-padding: 8;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, derive(#000000, 75%), 4, 0, 0, 1);
+}
+
+.hue-slider .thumb:hover {
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+    -fx-border-color: -gold;
+}
+
+.hue-slider .thumb:pressed {
+    -fx-background-color: -gold-lt;
+}
+
+/* ---------- TONE SLIDER (ВІД ЧОРНОГО ДО БІЛОГО) ---------- */
+.tone-slider .track {
+    /* Початковий градієнт, який потім буде мінятися з Java-коду */
+    -fx-background-color: linear-gradient(to right, #000000 0%, #ff0000 50%, #FFFFFF 100%);
+    -fx-background-radius: 4;
+    -fx-pref-height: 8;
+}
+
+.tone-slider .thumb {
+    -fx-background-color: white;
+    -fx-border-color: -gold-dk;
+    -fx-border-width: 2;
+    -fx-background-radius: 99;
+    -fx-padding: 8;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, derive(#000000, 75%), 4, 0, 0, 1);
+}
+
+.tone-slider .thumb:hover {
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+    -fx-border-color: -gold;
+}
+
+.tone-slider .thumb:pressed {
+    -fx-background-color: -gold-lt;
+}
+
+/* ---------- TRANSPARENCY SLIDER (ПРОЗОРІСТЬ) ---------- */
+.transparency-slider .track {
+    /* Візуальний градієнт: зліва матовий/темніший, справа — чистий світлий */
+    -fx-background-color: linear-gradient(to right, derive(-silver, 20%) 0%, #FFFFFF 100%);
+    -fx-background-radius: 4;
+    -fx-pref-height: 6;
+}
+
+.transparency-slider .thumb {
+    -fx-background-color: -gold;
+    -fx-background-radius: 99;
+    /* Ідеальне коло */
+    -fx-padding: 7;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, derive(-gold, 22%), 5, 0, 0, 2);
+}
+
+.transparency-slider .thumb:hover {
+    -fx-background-color: -gold-dk;
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+}
+
+.transparency-slider .thumb:pressed {
+    -fx-background-color: -gold-dk;
+}
+
+/* Нові кольори шрифтів для кращого контрасту */
+.form-area .label {
+    -fx-text-fill: #2c2c2c;
+    -fx-font-size: 13px;
+    -fx-font-weight: normal;
+}
+
+.decorative-value {
+    -fx-text-fill: #8b6508;
+    -fx-font-weight: bold;
+}
+
+/* ---------- TABLE LAYOUT STYLES ---------- */
+.table-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.table-scroll>.viewport {
+    -fx-background-color: transparent;
+}
+
+/* Рядок таблиці */
+.table-row {
+    -fx-background-color: white;
+    -fx-border-color: #eef0f2;
+    -fx-border-width: 0 0 1 0;
+}
+
+/* Рядок таблиці при наведенні мишки підсвічується */
+.table-row:hover {
+    -fx-background-color: #faf8f5;
+}
+
+/* Виділений рядок (камінь у намисті) */
+.table-row-selected {
+    -fx-background-color: -success-lt;
+    -fx-border-color: #eef0f2;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-row-selected:hover {
+    -fx-background-color: derive(-success-lt, -2%);
+}
+
+.table-scroll .label {
+    -fx-text-fill: #2c2c2c;
+    -fx-font-size: 13px;
+}
+
+/* Стиль для шапки таблиці */
+.table-header .label {
+    -fx-text-fill: #7d663b; /* Темно-золотий відтінок для заголовків */
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+/* кнопки сортування */
+.sort-btn {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d4af37;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-text-fill: #555555;
+    -fx-padding: 3 8;
+    -fx-font-size: 11px;
+    -fx-cursor: hand;
+}
+
+.sort-btn:hover {
+    -fx-background-color: #fcf9f2;
+    -fx-text-fill: #1a1a1a;
+}
+
+/* ---------- INTERACTIVE FORM AREA ---------- */
+.form-area .label {
+    -fx-text-fill: #2c2c2c;
+    -fx-font-size: 13px;
+    -fx-font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    -fx-font-weight: normal;
+}
+
+/* Стиль для великих кнопок */
+.type-toggle-btn {
+    -fx-background-color: transparent;
+    -fx-border-color: derive(-gold, 40%);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 14;
+    -fx-font-size: 12px;
+    -fx-text-fill: -muted;
+    -fx-cursor: hand;
+    -fx-alignment: center;
+}
+
+.type-toggle-btn:hover {
+    -fx-border-color: -gold;
+    -fx-text-fill: -gold-dk;
+    -fx-background-color: derive(-gold-lt, 25%);
+}
+
+.type-toggle-btn:pressed {
+    -fx-background-color: -gold-lt;
+    -fx-border-color: -gold-dk;
+}
+
+.type-toggle-btn:selected {
+    -fx-background-color: -gold-lt;
+    -fx-border-color: -gold;
+    -fx-text-fill: -gold-dk;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, derive(-gold, 45%), 4, 0, 0, 1);
+}
+
+/* кнопка додавання */
+.gold-action-btn {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, -gold-dk, -gold);
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+    -fx-alignment: CENTER;
+    -fx-padding: 10 22;
+    -fx-effect: dropshadow(gaussian, derive(-gold, 20%), 6, 0, 0, 3);
+}
+
