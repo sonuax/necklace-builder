@@ -49,11 +49,6 @@ class StoneTest {
         assertEquals("NewCert", stone.getCertificateId());
         assertEquals("Oval", stone.getCut());
 
-        // 4. Перевірка методу printInfo() - ЦЕ ПІДНІМЕ LINE COVERAGE
-        stone.printInfo();
-        String output = outContent.toString();
-        assertTrue(output.contains("Дорогоцінний"));
-        assertTrue(output.contains("VVS1")); // Перевіряємо нове значення
     }
 
     @Test
@@ -73,11 +68,6 @@ class StoneTest {
         assertEquals("NewAmber", stone.getName());
         assertEquals(10, stone.getDecorativeGrade());
 
-        // 4. Перевірка методу printInfo()
-        stone.printInfo();
-        String output = outContent.toString();
-        assertTrue(output.contains("Напівкоштовний"));
-        assertTrue(output.contains("10/10"));
     }
 
     @Test
@@ -114,5 +104,49 @@ class StoneTest {
         assertTrue(s1.getId() > 0);
         assertTrue(s2.getId() > 0);
         assertNotEquals(s1.getId(), s2.getId());
+
+        // setNextId з більшим та меншим значенням
+        int currentNext = s2.getId() + 1;
+        Stone.setNextId(currentNext + 10);
+        Stone s3 = new SemiPreciousStone("S3", "Blue", 1, 1, 1, 5);
+        assertEquals(currentNext + 11, s3.getId());
+
+        // setNextId з меншим значенням не повинно зменшувати nextId
+        Stone.setNextId(1);
+        Stone s4 = new SemiPreciousStone("S4", "Blue", 1, 1, 1, 5);
+        assertTrue(s4.getId() > s3.getId());
+        
+        // Встановлення конкретного ID
+        s4.setId(999);
+        assertEquals(999, s4.getId());
+    }
+
+    @Test
+    @DisplayName("Тест кольорів та кастомного прапорця")
+    void testColorsAndCustomFlag() {
+        Stone s1 = new SemiPreciousStone("CustomColor", "#ff5733", 1, 1, 1, 1);
+        assertTrue(s1.isCustom());
+
+        Stone s2 = new SemiPreciousStone("NormalColor", "Red", 1, 1, 1, 1);
+        assertFalse(s2.isCustom());
+
+        s2.setColor("#00ff00");
+        assertTrue(s2.isCustom());
+
+        s2.setCustom(false);
+        assertFalse(s2.isCustom());
+
+        s2.setColor(null);
+        assertFalse(s2.isCustom());
+    }
+
+    @Test
+    @DisplayName("SemiPreciousStone: повний конструктор з огранкою та геттери/сеттери")
+    void testSemiPreciousStoneWithCut() {
+        SemiPreciousStone stone = new SemiPreciousStone("Agate", "Gray", 3.5, 120.0, 0.4, 7, "Cabochon");
+        assertEquals("Cabochon", stone.getCut());
+
+        stone.setCut("Faceted");
+        assertEquals("Faceted", stone.getCut());
     }
 }

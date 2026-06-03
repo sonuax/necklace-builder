@@ -4,6 +4,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -97,4 +99,59 @@ class NecklaceTest {
         assertEquals(0.0, emptyNecklace.getTotalWeight());
         assertEquals(500.0, emptyNecklace.getTotalValue()); // Тільки ціна основи
     }
+
+    @Test
+    @DisplayName("Перевірка ID та його налаштувань")
+    void testIdAndSetters() {
+        int currentId = necklace.getId();
+        assertTrue(currentId > 0);
+
+        necklace.setId(777);
+        assertEquals(777, necklace.getId());
+
+        Necklace.setNextNecklaceId(1000);
+        Necklace newNeck = new Necklace(new ArrayList<>(), base);
+        assertEquals(1001, newNeck.getId());
+
+        // Менший ID не змінює наступний
+        Necklace.setNextNecklaceId(1);
+        Necklace anotherNeck = new Necklace(new ArrayList<>(), base);
+        assertTrue(anotherNeck.getId() > 1000);
+    }
+
+    @Test
+    @DisplayName("Перевірка назви намиста та дефолтного значення")
+    void testNecklaceName() {
+        necklace.setName("Королівське намисто");
+        assertEquals("Королівське намисто", necklace.getName());
+
+        necklace.setName(null);
+        assertTrue(necklace.getName().contains("Ювелірний виріб №"));
+    }
+
+    @Test
+    @DisplayName("Перевірка відстані та списку каменів")
+    void testDistanceAndStonesSetters() {
+        necklace.setDistancePercent(45.5);
+        assertEquals(45.5, necklace.getDistancePercent(), 0.001);
+
+        ArrayList<Stone> newStonesList = new ArrayList<>();
+        newStonesList.add(diamond);
+        necklace.setStones(newStonesList);
+        assertEquals(1, necklace.getStones().size());
+        assertEquals(diamond, necklace.getStones().get(0));
+    }
+
+    @Test
+    @DisplayName("Перевірка методу сортування каменів")
+    void testSortStones() {
+        // За замовчуванням: diamond (value 6000), ruby (6000), amethyst (500)
+        // Сортуємо за прозорістю
+        necklace.sortStones(StoneComparators.BY_TRANSPARENCY);
+        // Очікуємо: amethyst (0.5), ruby (0.8), diamond (1.0)
+        assertEquals(amethyst, necklace.getStones().get(0));
+        assertEquals(ruby, necklace.getStones().get(1));
+        assertEquals(diamond, necklace.getStones().get(2));
+    }
+
 }

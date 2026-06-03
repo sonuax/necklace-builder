@@ -40,9 +40,5 @@ public class PreciousStone extends Stone {
         this.cut = cut;
     }
 
-    @Override
-    public void printInfo() {
-        printBaseInfo();
-        System.out.printf("Тип: Дорогоцінний | Чистота: %s | Сертиф.: %s | Огранка: %s |\n", clarity, certificateId, cut);
-    }
+
 }

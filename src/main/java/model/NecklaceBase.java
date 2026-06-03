@@ -25,10 +25,7 @@ public class NecklaceBase implements Serializable {
     public double getWeight() { return weightGrams; }
     public double getPrice() { return price; }
 
-    public void printInfo() {
-        System.out.printf("  > Основа: %s, Вага: %.2f г, Вартість: %.2f грн\n",
-                material, weightGrams, price);
-    }
+
 
     public String getName() {
         return material;

@@ -1,10 +1,10 @@
-package app; // Або model, якщо ви використовуєте його для подібних утиліт
+package app;
 
 import model.Necklace;
 
 /**
  * Клас-обгортка, необхідний для того, щоб команди (наприклад, SelectNecklaceCommand)
- * могли змінювати посилання на об'єкт currentNecklace, який використовується в Application.
+ * могли змінювати посилання на об'єкт currentNecklace, який використовується в Application
  */
 public class NecklaceWrapper {
     private Necklace currentNecklace;

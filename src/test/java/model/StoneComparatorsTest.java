@@ -42,4 +42,20 @@ class StoneComparatorsTest {
         assertEquals(cloudy, stones.get(0));
         assertEquals(clear, stones.get(1));
     }
+
+    @Test
+    void testSortByWeightAscending() {
+        Stone light = new SemiPreciousStone("Light", "C", 1.5, 1.0, 0.5, 1);
+        Stone heavy = new PreciousStone("Heavy", "E", 8.2, 1.0, 0.5, "C", "Cert", "Cut");
+
+        List<Stone> stones = new ArrayList<>();
+        stones.add(heavy);
+        stones.add(light);
+
+        Collections.sort(stones, StoneComparators.BY_WEIGHT);
+
+        // Очікуємо від меншої до більшої маси: Light (1.5), Heavy (8.2)
+        assertEquals(light, stones.get(0));
+        assertEquals(heavy, stones.get(1));
+    }
 }

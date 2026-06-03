@@ -5,10 +5,18 @@ public class SemiPreciousStone extends Stone {
     private static final long serialVersionUID = 4L;
 
     private int decorativeGrade; // Декоративність (1-10)
+    private String cut; // Огранка
 
-    public SemiPreciousStone(String name, String color, double weight, double pricePerCarat, double transparency, int decorativeGrade) {
+    // Новий повний конструктор з огранкою
+    public SemiPreciousStone(String name, String color, double weight, double pricePerCarat, double transparency, int decorativeGrade, String cut) {
         super(name, color, weight, pricePerCarat, transparency);
         this.decorativeGrade = decorativeGrade;
+        this.cut = cut;
+    }
+
+    // Зворотно-сумісний конструктор (без огранки — за замовчуванням "Cabochon")
+    public SemiPreciousStone(String name, String color, double weight, double pricePerCarat, double transparency, int decorativeGrade) {
+        this(name, color, weight, pricePerCarat, transparency, decorativeGrade, "Cabochon");
     }
 
     public int getDecorativeGrade() {
@@ -19,9 +27,13 @@ public class SemiPreciousStone extends Stone {
         this.decorativeGrade = decorativeGrade;
     }
 
-    @Override
-    public void printInfo() {
-        printBaseInfo();
-        System.out.printf("Тип: Напівкоштовний | Декорат.: %d/10 |\n", decorativeGrade);
+    public String getCut() {
+        return cut;
     }
+
+    public void setCut(String cut) {
+        this.cut = cut;
+    }
+
+
 }

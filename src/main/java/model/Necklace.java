@@ -10,13 +10,13 @@ public class Necklace implements Serializable {
     private static final long serialVersionUID = 1L;
     private static volatile int nextNecklaceId = 1;
 
-    // Додайте поле ID
-    private final int id;
-
-     private static int nextId = 1; // Статичний лічильник
+    // поле ID
+    private int id;
 
     private ArrayList<Stone> stones;
     private NecklaceBase base;
+    private String name;
+    private double distancePercent;
 
     public Necklace(ArrayList<Stone> stones, NecklaceBase base) {
         this.id = getNextNecklaceId();
@@ -33,6 +33,7 @@ public class Necklace implements Serializable {
         }
     }
     public int getId() { return id; } // Додано Getter для ID
+    public void setId(int id) { this.id = id; }
 
     // --- Бізнес-логіка (Receiver methods) ---
 
@@ -70,7 +71,7 @@ public class Necklace implements Serializable {
         return result;
     }
 
-    // ... всередині Necklace.java, або в StoneDatabaseManager.java
+
 
     // 5. Пошук каменів за назвою або типом
     public ArrayList<Stone> findByNameOrType(String query) {
@@ -91,29 +92,19 @@ public class Necklace implements Serializable {
         return result;
     }
 
-    // 5. Вивід інформації про намисто
-    public void printNecklaceInfo() {
-        System.out.println("\n--- СКЛАД НАМИСТА ---");
-        base.printInfo();
-        if (stones.isEmpty()) {
-            System.out.println("  > Намисто не містить каменів.");
-            return;
-        }
 
-        System.out.println("Камені у складі:");
-        for (Stone stone : stones) {
-            stone.printInfo();
-        }
-
-        System.out.println("\n--- ЗАГАЛЬНІ ХАРАКТЕРИСТИКИ ---");
-        System.out.printf("  > Загальна вага каменів: %.2f карат\n", getTotalWeight());
-        System.out.printf("  > Загальна вартість (камені + основа): %.2f грн\n", getTotalValue());
-        System.out.println("---------------------------------");
-    }
 
     // Getters
     public ArrayList<Stone> getStones() { return stones; }
     public NecklaceBase getBase() { return base; }
     // Setter для заміни бази, наприклад
     public void setStones(ArrayList<Stone> stones) { this.stones = stones; }
+
+    public String getName() {
+        return name != null ? name : "Ювелірний виріб №" + id;
+    }
+    public void setName(String name) { this.name = name; }
+
+    public double getDistancePercent() { return distancePercent; }
+    public void setDistancePercent(double distancePercent) { this.distancePercent = distancePercent; }
 }
